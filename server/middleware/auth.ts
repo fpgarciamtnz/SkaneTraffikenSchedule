@@ -23,7 +23,7 @@ export default defineEventHandler(async (event) => {
     })
   }
 
-  const config = useRuntimeConfig()
+  const config = useRuntimeConfig(event)
   if (session.email !== config.adminEmail) {
     throw createError({
       statusCode: 403,

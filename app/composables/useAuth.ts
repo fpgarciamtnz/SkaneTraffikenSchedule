@@ -10,11 +10,13 @@ export function useAuth() {
   }))
 
   const pending = ref(false)
+  // During server rendering this forwards the visitor's cookies, so the session is seen.
+  const requestFetch = useRequestFetch()
 
   async function checkSession() {
     pending.value = true
     try {
-      const data = await $fetch('/api/auth/session')
+      const data = await requestFetch('/api/auth/session')
       authState.value = {
         authenticated: data.authenticated,
         email: data.email

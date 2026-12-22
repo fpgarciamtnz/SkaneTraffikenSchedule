@@ -12,7 +12,7 @@ export default defineEventHandler(async (event) => {
     })
   }
 
-  const config = useRuntimeConfig()
+  const config = useRuntimeConfig(event)
 
   if (email !== config.adminEmail) {
     throw createError({
@@ -42,7 +42,7 @@ export default defineEventHandler(async (event) => {
   if (config.resendApiKey) {
     const resend = new Resend(config.resendApiKey)
 
-    await resend.emails.send({
+    const { error } = await resend.emails.send({
       from: 'noreply@resend.dev',
       to: email,
       subject: 'Your login link for Skånetrafiken Schedule',
@@ -53,6 +53,14 @@ export default defineEventHandler(async (event) => {
         <p>Or copy this link: ${verifyUrl}</p>
       `
     })
+
+    if (error) {
+      console.error('Resend did not send the login email:', error.message)
+      throw createError({
+        statusCode: 502,
+        message: 'Could not send the login email'
+      })
+    }
   } else {
     console.log('Magic link (no Resend API key configured):', verifyUrl)
   }

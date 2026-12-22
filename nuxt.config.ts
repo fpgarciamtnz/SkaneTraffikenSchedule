@@ -4,8 +4,10 @@ export default defineNuxtConfig({
     '@nuxthub/core'
   ],
 
+  css: ['~/assets/css/main.css'],
+
   hub: {
-    database: true,
+    db: 'sqlite',
     kv: true
   },
 
@@ -15,7 +17,12 @@ export default defineNuxtConfig({
   },
 
   nitro: {
-    preset: 'cloudflare-pages'
+    preset: 'cloudflare_module',
+    cloudflare: {
+      deployConfig: true,
+      nodeCompat: true,
+      wrangler: { name: 'theticketapp' }
+    }
   },
 
   compatibilityDate: '2025-01-01',

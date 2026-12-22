@@ -1,12 +1,16 @@
-name = "skane-trafiken-schedule"
-pages_build_output_dir = "dist"
-compatibility_date = "2025-01-01"
+name = "theticketapp"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
 
 [[d1_databases]]
 binding = "DB"
 database_name = "skane-trafiken-db"
-database_id = "ed492707-4b2d-4892-acdc-8a104e2c5837"
+database_id = "2bea6f0a-d8fb-422e-aa28-eef4781382ee"
+migrations_table = "_hub_migrations"
 
 [[kv_namespaces]]
 binding = "KV"
-id = "c0586385ad78495fb8bc245751b7515d"
+id = "f5e75d18e73547b2aa5d6f32fa35bd6c"
+
+[observability.logs]
+enabled = true
